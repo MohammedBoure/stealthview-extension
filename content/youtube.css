@@ -1,0 +1,146 @@
+/* ==========================================================================
+   StealthView — YouTube Audio-First Stealth Styles (Injected at document_start)
+   CRITICAL: Never apply `display: none` to <video> or player containers so audio
+   and playlist autoplay continue uninterrupted.
+   ========================================================================== */
+
+/* Keep Panic Mode scrollbar clean when active */
+html[data-sv-panic="active"],
+html[data-sv-panic="active"] body {
+  overflow: hidden !important;
+}
+
+/* 1. Hide video stream & overlays without stopping audio playback */
+html[data-sv-yt="active"] .html5-video-player,
+html[data-sv-yt="active"] .html5-video-container,
+html[data-sv-yt="active"] #player-container-inner,
+html[data-sv-yt="active"] #movie_player {
+  background-color: #0e1116 !important;
+}
+
+html[data-sv-yt="active"] .html5-video-player video,
+html[data-sv-yt="active"] video.html5-main-video,
+html[data-sv-yt="active"] ytd-shorts video {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Solid dark shield inside the video container (below bottom control bar) */
+html[data-sv-yt="active"] .html5-video-container {
+  position: relative !important;
+}
+
+html[data-sv-yt="active"] .html5-video-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0e1116;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Keep bottom control bar usable & hoverable */
+html[data-sv-yt="active"] .ytp-chrome-bottom {
+  z-index: 60 !important;
+  pointer-events: auto !important;
+}
+
+html[data-sv-yt="active"] .ytp-chrome-top {
+  z-index: 60 !important;
+}
+
+/* Hide progress-bar storyboard preview thumbnail while preserving timestamp text */
+html[data-sv-yt="active"] .ytp-tooltip-bg,
+html[data-sv-yt="active"] .ytp-storyboard-framepreview,
+html[data-sv-yt="active"] .ytp-storyboard-framepreview-img {
+  display: none !important;
+  background-image: none !important;
+  opacity: 0 !important;
+}
+
+/* Hide player ambient glow, cued poster thumbnails, endscreens, cards & ad images */
+html[data-sv-yt="active"] #cinematics,
+html[data-sv-yt="active"] #cinematics canvas,
+html[data-sv-yt="active"] .ytp-cued-thumbnail-overlay,
+html[data-sv-yt="active"] .ytp-cued-thumbnail-overlay-image,
+html[data-sv-yt="active"] .ytp-iv-video-content,
+html[data-sv-yt="active"] .ytp-ce-element,
+html[data-sv-yt="active"] .ytp-endscreen-content,
+html[data-sv-yt="active"] .ytp-videowall-still,
+html[data-sv-yt="active"] .ytp-videowall-still-image,
+html[data-sv-yt="active"] .ytp-pause-overlay,
+html[data-sv-yt="active"] .ytp-ad-image-overlay,
+html[data-sv-yt="active"] .ytp-ad-player-overlay-instream-info {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 2. Neutralize all thumbnails, previews, avatars, and channel banners */
+html[data-sv-yt="active"] ytd-thumbnail,
+html[data-sv-yt="active"] ytd-playlist-thumbnail,
+html[data-sv-yt="active"] yt-thumbnail-view-model,
+html[data-sv-yt="active"] yt-collections-stack,
+html[data-sv-yt="active"] ytd-video-preview,
+html[data-sv-yt="active"] ytd-moving-thumbnail-renderer {
+  background-color: #161a22 !important;
+  border-radius: 8px !important;
+}
+
+html[data-sv-yt="active"] ytd-thumbnail img,
+html[data-sv-yt="active"] ytd-playlist-thumbnail img,
+html[data-sv-yt="active"] yt-thumbnail-view-model img,
+html[data-sv-yt="active"] ytd-video-preview,
+html[data-sv-yt="active"] ytd-moving-thumbnail-renderer,
+html[data-sv-yt="active"] yt-image,
+html[data-sv-yt="active"] yt-img-shadow,
+html[data-sv-yt="active"] img.yt-core-image,
+html[data-sv-yt="active"] ytd-app img,
+html[data-sv-yt="active"] #avatar,
+html[data-sv-yt="active"] #avatar-btn img,
+html[data-sv-yt="active"] yt-avatar-shape,
+html[data-sv-yt="active"] ytd-channel-avatar-editor,
+html[data-sv-yt="active"] #channel-header-container #banner,
+html[data-sv-yt="active"] yt-image-banner-view-model,
+html[data-sv-yt="active"] #page-header-banner,
+html[data-sv-yt="active"] ytd-c4-tabbed-header-renderer #banner,
+html[data-sv-yt="active"] ytd-banner-promo-renderer,
+html[data-sv-yt="active"] ytd-statement-banner-renderer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 3. Hide Shorts shelves and Shorts visual surfaces (without stopping active <video> audio) */
+html[data-sv-yt="active"] ytd-reel-shelf-renderer,
+html[data-sv-yt="active"] ytd-rich-shelf-renderer[is-shorts],
+html[data-sv-yt="active"] ytd-reel-item-renderer {
+  display: none !important;
+}
+
+html[data-sv-yt="active"] ytd-reel-video-renderer,
+html[data-sv-yt="active"] #shorts-player,
+html[data-sv-yt="active"] .reel-video-in-sequence-thumbnail {
+  background-color: #0e1116 !important;
+}
+
+/* 4. Hide Miniplayer visuals without display:none so playback stays alive */
+html[data-sv-yt="active"] ytd-miniplayer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* 5. Optional text title & channel blurring */
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] #video-title,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-watch-metadata h1,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-watch-metadata #title,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] #channel-name,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-channel-name,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] .ytp-title-link,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] .yt-lockup-metadata-view-model__title,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] h3.yt-lockup-metadata-view-model__heading-reset,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-playlist-panel-renderer #header-description {
+  filter: blur(7px) !important;
+  transition: filter 0.15s ease;
+}

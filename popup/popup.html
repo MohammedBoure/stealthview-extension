@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StealthView</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header & Master Toggle -->
+    <header class="header">
+      <div class="brand">
+        <img src="../assets/icon-48.png" alt="StealthView" class="brand-icon" width="24" height="24" />
+        <div>
+          <h1 class="brand-title">StealthView</h1>
+          <span class="brand-sub" id="statusBadge">محلي بالكامل • نشط</span>
+        </div>
+      </div>
+      <label class="switch" title="تفعيل أو إيقاف الإضافة بالكامل">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Current Tab Quick Actions -->
+    <section class="quick-bar">
+      <button type="button" class="btn-chip" id="btnToggleTab" title="اختصار: Alt + Shift + S">
+        <span>تبديل التبويب الحالي</span>
+        <kbd>Alt+Shift+S</kbd>
+      </button>
+      <button type="button" class="btn-chip btn-panic" id="btnTogglePanic" title="اختصار: Alt + Shift + P">
+        <span>وضع الطوارئ</span>
+        <kbd>Alt+Shift+P</kbd>
+      </button>
+    </section>
+
+    <main class="sections" id="controlsContainer">
+      <!-- YouTube Section -->
+      <section class="card" id="ytCard">
+        <div class="card-head">
+          <h2>يوتيوب (Audio-First)</h2>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="ytEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-body" id="ytSubControls">
+          <label class="row-toggle">
+            <span>تضبيب عناوين الفيديوهات والقنوات</span>
+            <input type="checkbox" id="ytBlurTitles" />
+          </label>
+          <label class="row-toggle">
+            <span>إخفاء بيانات مشغل النظام (MediaSession)</span>
+            <input type="checkbox" id="ytCloakMediaSession" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Facebook & Messenger Section -->
+      <section class="card" id="fbCard">
+        <div class="card-head">
+          <h2>فيسبوك وماسنجر</h2>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="fbEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-body" id="fbSubControls">
+          <div class="range-group">
+            <div class="range-label">
+              <span>درجة التضبيب</span>
+              <span class="range-val" id="fbBlurValue">10px</span>
+            </div>
+            <input type="range" id="fbBlurAmount" min="4" max="20" step="1" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">وضع الكشف الذكي</span>
+            <div class="segmented" role="radiogroup" aria-label="وضع الكشف">
+              <button type="button" class="seg-btn" data-reveal="hover">Hover</button>
+              <button type="button" class="seg-btn" data-reveal="alt-hover">Alt+Hover</button>
+              <button type="button" class="seg-btn" data-reveal="locked">Strict Lock</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <label class="row-toggle">
+            <span>الأسماء والصور الشخصية</span>
+            <input type="checkbox" id="fbBlurNamesAndAvatars" />
+          </label>
+          <label class="row-toggle">
+            <span>محتوى الرسائل والوسائط</span>
+            <input type="checkbox" id="fbBlurMessages" />
+          </label>
+          <label class="row-toggle">
+            <span>قائمة الدردشات الجانبية</span>
+            <input type="checkbox" id="fbBlurChatList" />
+          </label>
+          <label class="row-toggle">
+            <span>تضبيب مربع الكتابة عند فقدان التركيز</span>
+            <input type="checkbox" id="fbBlurInputOnUnfocus" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Global Tab & Cloak Section -->
+      <section class="card" id="cloakCard">
+        <div class="card-head">
+          <h2>التمويه العام للتبويب</h2>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="cloakEnabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-body" id="cloakSubControls">
+          <div class="field-group">
+            <label for="cloakTitle" class="field-label">عنوان التبويب الوهمي</label>
+            <input
+              type="text"
+              id="cloakTitle"
+              class="text-input"
+              maxlength="80"
+              placeholder="Documentation"
+            />
+          </div>
+          <label class="row-toggle">
+            <span>استبدال أيقونة التبويب بأيقونة محايدة</span>
+            <input type="checkbox" id="cloakFavicon" />
+          </label>
+          <label class="row-toggle">
+            <span>كتم الصوت تلقائياً في وضع الطوارئ</span>
+            <input type="checkbox" id="panicMuteAudio" />
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="privacy-note">صفر طلبات شبكية • محلي 100%</span>
+      <button type="button" class="btn-reset" id="btnReset">إعادة الضبط</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

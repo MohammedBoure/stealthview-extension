@@ -1,0 +1,178 @@
+/* ==========================================================================
+   StealthView — Facebook & Messenger Chat Privacy Shield
+   Anti-Breakage Rule: Strictly NO obfuscated class names. Only semantic ARIA
+   roles, structural tags, semantic URLs, and StealthView data-* attributes.
+   ========================================================================== */
+
+/* Smooth GPU-friendly blur transition */
+html[data-sv-fb="active"] [role="row"],
+html[data-sv-fb="active"] a[href*="/t/"],
+html[data-sv-fb="active"] a[href*="/messages/"],
+html[data-sv-fb="active"] [role="textbox"],
+html[data-sv-fb="active"] [data-sv-fb-role],
+html[data-sv-fb="active"] img,
+html[data-sv-fb="active"] svg image,
+html[data-sv-fb="active"] video {
+  transition: filter 0.16s ease !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. Chat List Sidebar (قائمة المحادثات الجانبية)
+   -------------------------------------------------------------------------- */
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="navigation"] [role="row"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="navigation"] a[href*="/t/"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="navigation"] a[href*="/messages/"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="grid"]:has(a[href*="/t/"]) [role="row"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="grid"]:has(a[href*="/messages/"]) [role="row"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="listbox"] [role="option"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] a[href*="/t/"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] a[href*="/messages/"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] [role="listitem"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [data-sv-fb-role="chatlist-row"] {
+  filter: blur(var(--sv-fb-blur, 10px)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Names, Avatars, Active Chat Header & Status (الأسماء والصور وترويسة المحادثة)
+   -------------------------------------------------------------------------- */
+/* Avatars and images in chat surfaces */
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="navigation"] img,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="navigation"] svg image,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="grid"] img,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="grid"] svg image,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="complementary"] img,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="complementary"] svg image,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="listbox"] img,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="listbox"] svg image,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="main"] img,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="main"] svg image,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="textbox"]) img,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="textbox"]) svg image,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] img,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] svg image {
+  filter: blur(var(--sv-fb-blur, 10px)) !important;
+}
+
+/* Active chat header (name, avatar, active status) & chatlist names */
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="main"] header,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="main"] h1,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="main"] h2,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="main"] [role="heading"],
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="textbox"]) header,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="textbox"]) h2,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="textbox"]) h3,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] header,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] h2,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] h3,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-role="chat-header"],
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-role="chatlist-name"] {
+  filter: blur(var(--sv-fb-blur, 10px)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Messages, Stickers, Photos & Videos (نصوص ووسائط المحادثة)
+   -------------------------------------------------------------------------- */
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="grid"] [role="row"]:not(:has([role="textbox"])),
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="article"],
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="dialog"]:has([role="textbox"]) [role="row"]:not(:has([role="textbox"])),
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] [role="row"]:not(:has([role="textbox"])),
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-role="msg-row"] {
+  filter: blur(var(--sv-fb-blur, 10px)) !important;
+}
+
+/* Message media (images, videos, stickers) */
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="grid"] img,
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="grid"] video,
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="grid"] svg image,
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="dialog"]:has([role="textbox"]) [role="grid"] img,
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="dialog"]:has([role="textbox"]) [role="grid"] video,
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] video,
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] [role="grid"] img {
+  filter: blur(var(--sv-fb-blur, 10px)) !important;
+}
+
+/* Keep composer textbox clear while typing */
+html[data-sv-fb="active"] [role="textbox"],
+html[data-sv-fb="active"] [role="textbox"]:focus,
+html[data-sv-fb="active"] [role="textbox"]:focus-within {
+  filter: none !important;
+}
+
+/* Optional: Blur composer textbox when unfocused */
+html[data-sv-fb="active"][data-sv-fb-input-blur="true"] [role="textbox"]:not(:focus):not(:focus-within) {
+  filter: blur(var(--sv-fb-blur, 10px)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Smart Reveal Mode A: Direct Hover (وضع التمرير المباشر)
+   -------------------------------------------------------------------------- */
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="row"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="row"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] a[href*="/t/"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] a[href*="/t/"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] a[href*="/messages/"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] a[href*="/messages/"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="listbox"] [role="option"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="listbox"] [role="option"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="complementary"] [role="listitem"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="complementary"] [role="listitem"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="article"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="article"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chatlist-row"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chatlist-row"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chatlist-name"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chat-header"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chat-header"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="msg-row"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="msg-row"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="main"] header:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="main"] header:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="main"] h1:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="main"] h2:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="dialog"] header:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="dialog"] header:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="dialog"] h2:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="dialog"] h3:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] img:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] video:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="textbox"]:hover {
+  filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Smart Reveal Mode B: Alt + Hover (وضع الأمان المشدد)
+   -------------------------------------------------------------------------- */
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="row"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="row"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] a[href*="/t/"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] a[href*="/t/"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] a[href*="/messages/"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] a[href*="/messages/"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="listbox"] [role="option"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="listbox"] [role="option"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="complementary"] [role="listitem"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="complementary"] [role="listitem"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="article"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="article"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chatlist-row"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chatlist-row"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chatlist-name"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chat-header"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chat-header"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="msg-row"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="msg-row"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="main"] header:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="main"] header:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="main"] h1:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="main"] h2:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="dialog"] header:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="dialog"] header:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="dialog"] h2:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="dialog"] h3:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] img:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] video:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [role="textbox"]:hover {
+  filter: none !important;
+}
+
+/* Note: Strict Lock ("locked") intentionally defines no hover reveal rules. */

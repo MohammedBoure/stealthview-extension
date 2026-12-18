@@ -1,0 +1,112 @@
+{
+  "manifest_version": 3,
+  "name": "StealthView",
+  "version": "1.0.0",
+  "description": "Local-only visual privacy shield for YouTube (Audio-First Stealth) and Facebook/Messenger (Chat Privacy Shield) with zero network requests.",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.facebook.com/*",
+    "*://*.messenger.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "StealthView",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*"
+      ],
+      "js": [
+        "content/common-cloak.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "css": [
+        "content/youtube.css"
+      ],
+      "js": [
+        "content/youtube.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content/youtube-mediasession.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*"
+      ],
+      "css": [
+        "content/facebook.css"
+      ],
+      "js": [
+        "content/facebook.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/neutral-favicon.png"
+      ],
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle-stealth": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Toggle StealthView privacy mode in the current tab"
+    },
+    "toggle-panic": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Toggle instant Panic Overlay in the current tab"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "stealthview@local.extension",
+      "strict_min_version": "128.0"
+    }
+  }
+}
