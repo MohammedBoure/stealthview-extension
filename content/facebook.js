@@ -94,7 +94,7 @@
     for (const tb of textboxes) {
       if (tb.closest('[role="main"]')) continue;
 
-      const semanticDialog = tb.closest('[role="dialog"]');
+      const semanticDialog = tb.closest('[role="dialog"], [role="region"]');
       if (semanticDialog) {
         const hasChatSignals =
           Boolean(semanticDialog.querySelector('[role="grid"], [role="row"], a[href*="/messages/"], a[href*="/t/"]')) ||
