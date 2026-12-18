@@ -129,13 +129,22 @@ html[data-sv-yt="active"] ytd-miniplayer {
 
 /* 5. Optional text title & channel blurring */
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] #video-title,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] #video-title-link,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-watch-metadata h1,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-watch-metadata #title,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] #channel-name,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-channel-name,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] .ytp-title-link,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] yt-lockup-metadata-view-model a,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] yt-lockup-metadata-view-model h3,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] yt-lockup-metadata-view-model span,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] yt-content-metadata-view-model,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] .yt-lockup-metadata-view-model__title,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] h3.yt-lockup-metadata-view-model__heading-reset,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-compact-video-renderer #video-title,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-compact-video-renderer #byline-container,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-playlist-panel-video-renderer #video-title,
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-playlist-panel-video-renderer #byline,
 html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] ytd-playlist-panel-renderer #header-description {
   filter: blur(7px) !important;
   transition: filter 0.15s ease;

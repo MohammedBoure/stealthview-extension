@@ -52,27 +52,32 @@
   /**
    * Tag a floating Facebook chat popup dialog using semantic markers only.
    */
-  function inspectDialog(dialog) {
-    if (!(dialog instanceof Element)) return;
-    const isChatDialog =
-      Boolean(dialog.querySelector('[role="textbox"]')) ||
-      Boolean(dialog.querySelector('a[href*="/t/"], a[href*="/messages/"]')) ||
-      Boolean(dialog.querySelector('[role="grid"] [role="row"]'));
+  function inspectChatContainer(container) {
+    if (!(container instanceof Element)) return;
+    if (container.closest('[role="main"]')) return;
 
-    if (!isChatDialog) return;
-    dialog.dataset.svFbChatDialog = 'true';
+    container.dataset.svFbChatDialog = 'true';
 
-    // Tag the chat popup header (heading + active status container)
-    const heading = dialog.querySelector('h2, h3, [role="heading"]');
+    // Tag the chat popup header (heading, link, or top bar containing partner identity)
+    const heading = container.querySelector('h2, h3, [role="heading"]');
     if (heading) {
       const headerBar = heading.closest('header') || heading.parentElement?.parentElement || heading;
       if (headerBar && !headerBar.querySelector('[role="textbox"]') && !headerBar.querySelector('[role="grid"]')) {
         headerBar.dataset.svFbRole = 'chat-header';
       }
+    } else {
+      // Fallback for chat popups where the partner name is a semantic link or span near top
+      const partnerLink = container.querySelector('a[role="link"], a[href*="/messages/"], a[href*="facebook.com/"]');
+      if (partnerLink && !partnerLink.closest('[role="grid"]')) {
+        const headerBar = partnerLink.parentElement?.parentElement || partnerLink;
+        if (headerBar && !headerBar.querySelector('[role="textbox"]') && !headerBar.querySelector('[role="grid"]')) {
+          headerBar.dataset.svFbRole = 'chat-header';
+        }
+      }
     }
 
-    // Tag message rows inside floating chat dialog
-    const rows = dialog.querySelectorAll('[role="row"]');
+    // Tag message rows inside floating chat popup
+    const rows = container.querySelectorAll('[role="row"]');
     for (const row of rows) {
       if (!row.querySelector('[role="textbox"]') && !row.dataset.svFbRole) {
         row.dataset.svFbRole = 'msg-row';
@@ -81,12 +86,82 @@
   }
 
   /**
+   * Locate floating chat windows by starting from non-main [role="textbox"] composers
+   * (resilient even when Facebook does not use role="dialog" on mini chat popups).
+   */
+  function detectFloatingChatsFromTextboxes(root) {
+    const textboxes = root.querySelectorAll('[role="textbox"]');
+    for (const tb of textboxes) {
+      if (tb.closest('[role="main"]')) continue;
+
+      const semanticDialog = tb.closest('[role="dialog"]');
+      if (semanticDialog) {
+        const hasChatSignals =
+          Boolean(semanticDialog.querySelector('[role="grid"], [role="row"], a[href*="/messages/"], a[href*="/t/"]')) ||
+          (semanticDialog.offsetWidth > 0 && semanticDialog.offsetWidth <= 480);
+        if (hasChatSignals) {
+          inspectChatContainer(semanticDialog);
+          continue;
+        }
+      }
+
+      // Climb up to the compact floating chat window box (~280-460px wide)
+      let candidate = tb.parentElement;
+      let matched = null;
+      let steps = 0;
+      while (candidate && candidate !== document.body && candidate !== document.documentElement && steps < 14) {
+        const w = candidate.offsetWidth;
+        const h = candidate.offsetHeight;
+        if (w >= 240 && w <= 480 && h >= 220 && h <= 720) {
+          matched = candidate;
+        } else if (matched && w > 500) {
+          break;
+        }
+        candidate = candidate.parentElement;
+        steps++;
+      }
+
+      if (matched) {
+        inspectChatContainer(matched);
+      }
+    }
+  }
+
+  /**
+   * Tag minimized floating chat-head avatars in the bottom dock (outside main & navigation).
+   */
+  function detectMinimizedChatHeads(root) {
+    const buttons = root.querySelectorAll('[role="button"] svg image, [role="button"] img, a[href*="/messages/"] img, a[href*="/messages/"] svg image');
+    for (const media of buttons) {
+      if (media.closest('[role="main"], [role="navigation"], [role="banner"]')) continue;
+      const btn = media.closest('[role="button"], a');
+      if (!btn) continue;
+      const rect = btn.getBoundingClientRect();
+      // Minimized chat heads sit near the bottom edge of the viewport and are circular (~36-64px)
+      if (rect.width >= 32 && rect.width <= 72 && rect.height >= 32 && rect.height <= 72 && rect.bottom >= window.innerHeight - 180) {
+        btn.dataset.svFbRole = 'chat-head';
+      }
+    }
+  }
+
+  function inspectDialog(dialog) {
+    if (!(dialog instanceof Element)) return;
+    const isChatDialog =
+      Boolean(dialog.querySelector('[role="textbox"]')) ||
+      Boolean(dialog.querySelector('a[href*="/t/"], a[href*="/messages/"]')) ||
+      Boolean(dialog.querySelector('[role="grid"] [role="row"]'));
+
+    if (!isChatDialog) return;
+    inspectChatContainer(dialog);
+  }
+
+  /**
    * Tag chat list rows, chat list contact names, main chat header, and message rows.
    */
   function tagSemanticSubtree(root) {
     if (!(root instanceof Element) && root !== document) return;
 
-    // 1. Floating chat dialogs on facebook.com
+    // 1. Floating chat dialogs & non-dialog floating chat windows on facebook.com
     if (root instanceof Element && root.matches('[role="dialog"]')) {
       inspectDialog(root);
     }
@@ -94,6 +169,8 @@
     for (const dialog of dialogs) {
       inspectDialog(dialog);
     }
+    detectFloatingChatsFromTextboxes(document);
+    detectMinimizedChatHeads(document);
 
     // 2. Chat list entries (links to /t/ or /messages/)
     const threadLinks = root.querySelectorAll('a[href*="/t/"], a[href*="/messages/"]');

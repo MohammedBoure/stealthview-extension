@@ -28,7 +28,10 @@ html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="listbox"] [role="op
 html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] a[href*="/t/"],
 html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] a[href*="/messages/"],
 html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] [role="listitem"],
-html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [data-sv-fb-role="chatlist-row"] {
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] [role="row"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [role="complementary"] ul li:has(img, svg image),
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [data-sv-fb-role="chatlist-row"],
+html[data-sv-fb="active"][data-sv-fb-chatlist="true"] [data-sv-fb-role="chat-head"] {
   filter: blur(var(--sv-fb-blur, 10px)) !important;
 }
 
@@ -49,7 +52,8 @@ html[data-sv-fb="active"][data-sv-fb-names="true"] [role="main"] svg image,
 html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="textbox"]) img,
 html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="textbox"]) svg image,
 html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] img,
-html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] svg image {
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] svg image,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-role="chat-head"] {
   filter: blur(var(--sv-fb-blur, 10px)) !important;
 }
 
@@ -64,6 +68,7 @@ html[data-sv-fb="active"][data-sv-fb-names="true"] [role="dialog"]:has([role="te
 html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] header,
 html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] h2,
 html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] h3,
+html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-chat-dialog="true"] a[role="link"],
 html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-role="chat-header"],
 html[data-sv-fb="active"][data-sv-fb-names="true"] [data-sv-fb-role="chatlist-name"] {
   filter: blur(var(--sv-fb-blur, 10px)) !important;
@@ -76,6 +81,7 @@ html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="grid"
 html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="article"],
 html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="dialog"]:has([role="textbox"]) [role="row"]:not(:has([role="textbox"])),
 html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] [role="row"]:not(:has([role="textbox"])),
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] [dir="auto"]:not([role="textbox"]):not([role="textbox"] *):not(:has([role="textbox"])),
 html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-role="msg-row"] {
   filter: blur(var(--sv-fb-blur, 10px)) !important;
 }
@@ -87,7 +93,8 @@ html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="main"] [role="grid"
 html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="dialog"]:has([role="textbox"]) [role="grid"] img,
 html[data-sv-fb="active"][data-sv-fb-messages="true"] [role="dialog"]:has([role="textbox"]) [role="grid"] video,
 html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] video,
-html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] [role="grid"] img {
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] img,
+html[data-sv-fb="active"][data-sv-fb-messages="true"] [data-sv-fb-chat-dialog="true"] svg image {
   filter: blur(var(--sv-fb-blur, 10px)) !important;
 }
 
@@ -121,6 +128,10 @@ html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [role="article"]:hover *,
 html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chatlist-row"]:hover,
 html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chatlist-row"]:hover *,
 html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chatlist-name"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chat-head"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chat-head"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-chat-dialog="true"] [dir="auto"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-chat-dialog="true"] a[role="link"]:hover,
 html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chat-header"]:hover,
 html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="chat-header"]:hover *,
 html[data-sv-fb="active"][data-sv-fb-reveal="hover"] [data-sv-fb-role="msg-row"]:hover,
@@ -157,6 +168,10 @@ html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"
 html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chatlist-row"]:hover,
 html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chatlist-row"]:hover *,
 html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chatlist-name"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chat-head"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chat-head"]:hover *,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-chat-dialog="true"] [dir="auto"]:hover,
+html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-chat-dialog="true"] a[role="link"]:hover,
 html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chat-header"]:hover,
 html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="chat-header"]:hover *,
 html[data-sv-fb="active"][data-sv-fb-reveal="alt-hover"][data-sv-alt-down="true"] [data-sv-fb-role="msg-row"]:hover,
