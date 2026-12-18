@@ -36,10 +36,25 @@ html[data-sv-yt="active"] .html5-video-player::before {
   pointer-events: none;
 }
 
-/* Keep bottom control bar usable & hoverable */
+/* Keep bottom control bar usable & hoverable while hiding watched time & duration */
 html[data-sv-yt="active"] .ytp-chrome-bottom {
   z-index: 60 !important;
   pointer-events: auto !important;
+}
+
+html[data-sv-yt="active"] .ytp-time-display {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+html[data-sv-yt="active"] .ytp-play-progress,
+html[data-sv-yt="active"] .ytp-swatch-background-color,
+html[data-sv-yt="active"] .ytp-scrubber-button {
+  background: #2b3442 !important;
+}
+
+html[data-sv-yt="active"][data-sv-yt-blur-titles="true"] .ytp-chapter-title {
+  filter: blur(7px) !important;
 }
 
 html[data-sv-yt="active"] .ytp-chrome-top {
@@ -87,6 +102,19 @@ html[data-sv-yt="active"] ytd-moving-thumbnail-renderer {
 html[data-sv-yt="active"] ytd-thumbnail img,
 html[data-sv-yt="active"] ytd-playlist-thumbnail img,
 html[data-sv-yt="active"] yt-thumbnail-view-model img,
+html[data-sv-yt="active"] ytd-thumbnail #overlays,
+html[data-sv-yt="active"] ytd-playlist-thumbnail #overlays,
+html[data-sv-yt="active"] ytd-thumbnail-overlay-time-status-renderer,
+html[data-sv-yt="active"] ytd-thumbnail-overlay-resume-playback-renderer,
+html[data-sv-yt="active"] ytd-thumbnail-overlay-now-playing-renderer,
+html[data-sv-yt="active"] ytd-thumbnail-overlay-bottom-panel-renderer,
+html[data-sv-yt="active"] ytd-thumbnail-overlay-hover-text-renderer,
+html[data-sv-yt="active"] ytd-thumbnail-overlay-toggle-button-renderer,
+html[data-sv-yt="active"] yt-thumbnail-overlay-badge-view-model,
+html[data-sv-yt="active"] yt-thumbnail-bottom-overlay-view-model,
+html[data-sv-yt="active"] yt-thumbnail-overlay-progress-bar-view-model,
+html[data-sv-yt="active"] yt-thumbnail-view-model badge-shape,
+html[data-sv-yt="active"] yt-thumbnail-view-model .yt-badge-shape,
 html[data-sv-yt="active"] ytd-video-preview,
 html[data-sv-yt="active"] ytd-moving-thumbnail-renderer,
 html[data-sv-yt="active"] yt-image,
