@@ -35,7 +35,51 @@ const elements = {
   btnToggleTab: document.getElementById('btnToggleTab'),
   btnTogglePanic: document.getElementById('btnTogglePanic'),
   btnReset: document.getElementById('btnReset'),
+  reloadBanner: document.getElementById('reloadBanner'),
+  btnReloadTab: document.getElementById('btnReloadTab'),
 };
+
+let activeTabId = null;
+
+function isSupportedSiteUrl(url) {
+  if (!url) return false;
+  try {
+    const host = new URL(url).hostname.toLowerCase();
+    return (
+      host === 'youtube.com' ||
+      host.endsWith('.youtube.com') ||
+      host === 'facebook.com' ||
+      host.endsWith('.facebook.com') ||
+      host === 'messenger.com' ||
+      host.endsWith('.messenger.com')
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function checkActiveTabAttachment() {
+  try {
+    const tabs = await extApi.tabs.query({ active: true, currentWindow: true });
+    const tab = tabs?.[0];
+    if (!tab || typeof tab.id !== 'number') return;
+    activeTabId = tab.id;
+
+    if (!isSupportedSiteUrl(tab.url)) {
+      elements.reloadBanner.hidden = true;
+      return;
+    }
+
+    try {
+      await extApi.tabs.sendMessage(tab.id, { type: 'SV_GET_TAB_STATUS' });
+      elements.reloadBanner.hidden = true;
+    } catch {
+      elements.reloadBanner.hidden = false;
+    }
+  } catch {
+    // Ignore if tab query is unavailable
+  }
+}
 
 function renderSettings(settings) {
   for (const id of CHECKBOX_IDS) {
@@ -116,12 +160,20 @@ function bindEvents() {
     const defaults = await resetSettings();
     renderSettings(defaults);
   });
+
+  elements.btnReloadTab.addEventListener('click', async () => {
+    if (typeof activeTabId !== 'number') return;
+    await extApi.tabs.reload(activeTabId);
+    elements.reloadBanner.hidden = true;
+    window.close();
+  });
 }
 
 async function init() {
   const initial = await getSettings();
   renderSettings(initial);
   bindEvents();
+  checkActiveTabAttachment();
 
   onSettingsChanged((updated) => {
     renderSettings(updated);

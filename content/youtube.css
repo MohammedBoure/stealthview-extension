@@ -26,12 +26,8 @@ html[data-sv-yt="active"] ytd-shorts video {
   pointer-events: none !important;
 }
 
-/* Solid dark shield inside the video container (below bottom control bar) */
-html[data-sv-yt="active"] .html5-video-container {
-  position: relative !important;
-}
-
-html[data-sv-yt="active"] .html5-video-container::after {
+/* Solid dark shield inside the player (below bottom control bar) */
+html[data-sv-yt="active"] .html5-video-player::before {
   content: "";
   position: absolute;
   inset: 0;

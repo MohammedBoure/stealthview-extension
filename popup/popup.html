@@ -23,6 +23,12 @@
       </label>
     </header>
 
+    <!-- Quick Reload Banner (shown only if active supported tab predates extension load) -->
+    <div class="reload-banner" id="reloadBanner" hidden>
+      <span>هذا التبويب كان مفتوحاً قبل تحميل الإضافة</span>
+      <button type="button" class="btn-reload" id="btnReloadTab">تحديث الآن</button>
+    </div>
+
     <!-- Current Tab Quick Actions -->
     <section class="quick-bar">
       <button type="button" class="btn-chip" id="btnToggleTab" title="اختصار: Alt + Shift + S">
